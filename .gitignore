@@ -1,0 +1,6 @@
+dd.db
+.env
+*_key.txt
+__pycache__/
+*.gguf
+outputs/

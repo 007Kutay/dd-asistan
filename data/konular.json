@@ -1,0 +1,191 @@
+[
+ {
+  "id": "ayrilabilir",
+  "baslik": "Ayrılabilir denklemler",
+  "anahtar": "ayrılabilir değişkenlerine ayır separable dy/dx=g(x)h(y)",
+  "ozet": "dy/dx = g(x)·h(y) biçimindeyse y'leri bir tarafa, x'leri diğer tarafa toplayıp iki tarafın integrali alınır.",
+  "formul": "∫ dy/h(y) = ∫ g(x) dx + C"
+ },
+ {
+  "id": "lineer1",
+  "baslik": "Birinci mertebe lineer denklemler",
+  "anahtar": "lineer integrasyon çarpanı integral çarpanı y'+p(x)y=q(x)",
+  "ozet": "y' + p(x)y = q(x) biçimine getirilir, integral çarpanı μ(x) ile çarpılınca sol taraf (μy)' olur.",
+  "formul": "μ(x) = e^{∫p(x)dx},  y = (1/μ)(∫ μ q dx + C)"
+ },
+ {
+  "id": "tam",
+  "baslik": "Tam diferansiyel denklemler",
+  "anahtar": "tam exact M dx + N dy potansiyel fonksiyon My=Nx",
+  "ozet": "M(x,y)dx + N(x,y)dy = 0 için ∂M/∂y = ∂N/∂x ise denklem tamdır; çözüm F(x,y) = C, burada F_x = M ve F_y = N.",
+  "formul": "∂M/∂y = ∂N/∂x  ⇒  F(x,y) = C"
+ },
+ {
+  "id": "bernoulli",
+  "baslik": "Bernoulli denklemi",
+  "anahtar": "bernoulli y^n dönüşüm v=y^(1-n)",
+  "ozet": "y' + p(x)y = q(x)yⁿ (n ≠ 0, 1) denklemi v = y^{1−n} dönüşümüyle lineer denkleme çevrilir.",
+  "formul": "v = y^{1−n},  v' + (1−n)p(x)v = (1−n)q(x)"
+ },
+ {
+  "id": "homojen1",
+  "baslik": "Homojen (birinci mertebe) denklemler",
+  "anahtar": "homojen y=vx v=y/x f(y/x)",
+  "ozet": "dy/dx = f(y/x) biçimindeyse y = vx konulur; denklem v ve x için ayrılabilir hale gelir.",
+  "formul": "y = vx,  dy/dx = v + x dv/dx"
+ },
+ {
+  "id": "euler_yontemi",
+  "baslik": "Euler yöntemi (sayısal)",
+  "anahtar": "euler yöntemi sayısal adım h yaklaşık",
+  "ozet": "Başlangıç noktasından h adımlarıyla teğet doğrusu boyunca ilerleyerek çözüme yaklaşılır; hata h ile orantılıdır.",
+  "formul": "y_{n+1} = y_n + h·f(x_n, y_n)"
+ },
+ {
+  "id": "varlik_teklik",
+  "baslik": "Varlık ve teklik teoremi",
+  "anahtar": "varlık teklik picard aralık süreklilik",
+  "ozet": "f ve ∂f/∂y başlangıç noktasını içeren bir dikdörtgende sürekliyse o noktadan geçen tek bir çözüm vardır. Lineer denklemde p ve q'nun sürekli olduğu en geniş aralık geçerlidir.",
+  "formul": "y' = f(x,y), y(x0) = y0"
+ },
+ {
+  "id": "sabit_katsayi",
+  "baslik": "Sabit katsayılı homojen 2. mertebe denklemler",
+  "anahtar": "karakteristik denklem ay''+by'+cy=0 kök reel kompleks çakışık çift kök katlı kök r=3 kısayol y→1 türev→r",
+  "ozet": "ay'' + by' + cy = 0 için y = e^{rx} denenir: ar² + br + c = 0. İki reel kök: C1e^{r1x}+C2e^{r2x}; çakışık kök: (C1+C2x)e^{rx}; kompleks kök α±iβ: e^{αx}(C1cosβx + C2sinβx). Kısayol: y = e^{rx} konup e^{rx} sadeleşince y⁽ⁿ⁾ yerine rⁿ, y yerine 1 yazılmış olur; bu yalnız sabit katsayılı denklemde geçerlidir. Bağımsız değişken t ise çift kök r için x(t) = (C1 + C2t)e^{rt}.",
+  "formul": "ar² + br + c = 0"
+ },
+ {
+  "id": "belirsiz_katsayilar",
+  "baslik": "Belirsiz katsayılar yöntemi",
+  "anahtar": "belirsiz katsayılar özel çözüm yp tahmin homojen olmayan polinom çarpı üstel çakışma x ile çarp katsayı yp tahmin",
+  "ozet": "Yalnız sağ taraf polinom, üstel, sin/cos ya da bunların çarpımıysa kullanılır (ln x, sec x, 1/(1+eˣ) için kullanılmaz; parametrelerin değişimine geç). Tahmin fonksiyonun biçimini alır, sabit çarpanlar (4, 2/3 gibi) bilinmeyen katsayıların içindedir: 2xe^{3x} → (Ax+B)e^{3x}. Tahminin bir terimi homojen çözümde varsa tahmin x^k ile çarpılır; k, ilgili kökün katlılığıdır (tek kat → x, çift kat → x²).",
+  "formul": "y = y_h + y_p"
+ },
+ {
+  "id": "parametre_degisimi",
+  "baslik": "Parametrelerin değişimi",
+  "anahtar": "parametrelerin değişimi wronskian u1 u2 standart form ne zaman sec ln tan 1/(1+e^x)",
+  "ozet": "Önce denklemi standart forma getir: y'' katsayısı 1 olacak şekilde böl, sağ taraf g(x) bu bölmeden sonraki ifadedir. y_p = u1y1 + u2y2; u1' = −y2g/W, u2' = y1g/W. Sağ taraf ln x, sec x, tan x, 1/(1+eˣ) gibi belirsiz katsayıların listesinde olmayan bir fonksiyonsa bu yöntem kullanılır.",
+  "formul": "W = y1y2' − y1'y2"
+ },
+ {
+  "id": "cauchy_euler",
+  "baslik": "Cauchy–Euler denklemi",
+  "anahtar": "cauchy euler x^2y'' x^r x=e^t t=lnx dönüşüm üçüncü mertebe x³y'''",
+  "ozet": "x²y'' + axy' + by = 0 için y = x^r denenir: r(r−1) + ar + b = 0. Aynı sonuç x = e^t (t = ln x) dönüşümüyle de bulunur: denklem t'ye göre sabit katsayılı olur ve y = e^{rt} = x^r demektir; iki yol aynı karakteristik denklemi verir. 3. mertebede y''' → r(r−1)(r−2); denklemde olmayan türevin katsayısı 0 alınır. Katlı r kökü x^r, x^r ln x, x^r (ln x)² verir.",
+  "formul": "r² + (a−1)r + b = 0"
+ },
+ {
+  "id": "laplace",
+  "baslik": "Laplace dönüşümü",
+  "anahtar": "laplace dönüşüm L{} ters basamak tablo L{t} dirac delta konvolüsyon ne zaman kullanılır",
+  "ozet": "Türevler cebirsel ifadelere dönüşür, başlangıç koşulları doğrudan girer: L{y'} = sY − y(0), L{y''} = s²Y − sy(0) − y'(0). Tablo: L{1} = 1/s, L{t} = 1/s², L{tⁿ} = n!/s^{n+1}, L{e^{at}} = 1/(s−a), L{sin bt} = b/(s²+b²), L{cos bt} = s/(s²+b²). Dirac: L{δ(t−a)} = e^{−as}, L{f(t)δ(t−a)} = f(a)e^{−as}. Konvolüsyon değişmelidir: f*g = g*f = ∫₀ᵗ f(τ)g(t−τ)dτ, L{f*g} = F(s)G(s). Başlangıç koşulu verilmiş, sağ tarafı basamak/delta/süreksiz problemlerde özellikle uygundur.",
+  "formul": "L{f}(s) = ∫₀^∞ e^{−st} f(t) dt"
+ },
+ {
+  "id": "yay_kutle",
+  "baslik": "Yay–kütle sistemleri",
+  "anahtar": "yay kütle sönüm salınım mx''+cx'+kx rezonans",
+  "ozet": "m x'' + c x' + k x = F(t). c² < 4mk ise az sönümlü (salınımlı), c² = 4mk kritik sönümlü, c² > 4mk aşırı sönümlü.",
+  "formul": "ω0 = √(k/m)"
+ },
+ {
+  "id": "karisim_tank",
+  "baslik": "Karışım (tank) problemleri",
+  "anahtar": "tank tuz karışım giriş çıkış debi konsantrasyon",
+  "ozet": "Tanktaki madde miktarı Q(t) için değişim hızı = giren − çıkan. Çıkan = (Q/V)·çıkış debisi.",
+  "formul": "dQ/dt = r_giriş·c_giriş − r_çıkış·Q/V(t)"
+ },
+ {
+  "id": "newton_sogutma",
+  "baslik": "Newton'un soğuma yasası",
+  "anahtar": "soğuma ısınma sıcaklık ortam newton",
+  "ozet": "Cismin sıcaklığının değişim hızı, ortam sıcaklığıyla farkıyla orantılıdır.",
+  "formul": "T' = −k(T − T_ortam),  T = T_ortam + (T0 − T_ortam)e^{−kt}"
+ },
+ {
+  "id": "nufus",
+  "baslik": "Nüfus modelleri (üstel ve lojistik)",
+  "anahtar": "nüfus büyüme lojistik taşıma kapasitesi üstel bozunma yarı ömür",
+  "ozet": "Üstel model: P' = rP. Lojistik model: P' = rP(1 − P/K), K taşıma kapasitesi.",
+  "formul": "P = K / (1 + ((K − P0)/P0)e^{−rt})"
+ },
+ {
+  "id": "integral_carpani_ozel",
+  "baslik": "Tam olmayan denklemde integral çarpanı (x'e, y'ye ya da ikisine bağlı)",
+  "anahtar": "integral çarpanı tam olmayan exact μ(x) μ(y) μ(x,y) üçüncü durum xy",
+  "ozet": "M dx + N dy = 0 tam değilse: (M_y − N_x)/N yalnız x'e bağlıysa μ(x) kullanılır; (N_x − M_y)/M yalnız y'ye bağlıysa μ(y) kullanılır. İkisi de olmazsa μ(x,y) genel olarak zordur; μ = xᵐyⁿ ya da μ(xy) gibi özel biçimler denenir. Çarptıktan sonra denklem tam olur, F(x,y) = C bulunur.",
+  "formul": "μ(x) = e^{∫(M_y − N_x)/N dx},  μ(y) = e^{∫(N_x − M_y)/M dy}"
+ },
+ {
+  "id": "riccati",
+  "baslik": "Riccati denklemi",
+  "anahtar": "riccati özel çözüm y1 y=y1+1/v y=y1+v dönüşüm",
+  "ozet": "y' = q0(x) + q1(x)y + q2(x)y². Bir özel çözüm y1 biliniyorsa iki dönüşüm de kullanılabilir: y = y1 + v denklemi v için Bernoulli (n = 2) yapar; y = y1 + 1/v ise doğrudan v için lineer denklem verir ve integral çarpanıyla çözülür. İkisi aynı sonuca götürür. Önce y1'in gerçekten çözüm olduğunu yerine koyarak kontrol et.",
+  "formul": "y = y1 + 1/v  ⇒  v' + (q1 + 2q2y1)v = −q2"
+ },
+ {
+  "id": "mertebe_dusurme",
+  "baslik": "Mertebe düşürme (bir çözüm biliniyorsa)",
+  "anahtar": "mertebe düşürme indirgeme y=v·y1 ikinci çözüm reduction of order standart form y eksik bağımlı değişken yok w=y' xy''+y'",
+  "ozet": "y'' + p(x)y' + q(x)y = 0 ve bir çözüm y1 biliniyorsa y = v·y1 konur; v'li terimler (v'nin kendisi) birbirini götürür ve w = v' için birinci mertebe denklem kalır. Önce denklemi y'' katsayısı 1 olacak şekilde standart forma getir. Götürme olmuyorsa büyük ihtimalle y1 gerçekten çözüm değildir: yerine koyup kontrol et. Denklemde y'nin kendisi yoksa (ör. xy'' + y' = 2x ya da xy''' − y'' = 0) en düşük türev w ile değiştirilir (w = y' ya da w = y''), mertebe düşer.",
+  "formul": "y2 = y1 ∫ e^{−∫p dx} / y1² dx"
+ },
+ {
+  "id": "yuksek_mertebe",
+  "baslik": "Yüksek mertebe sabit katsayılı denklemler",
+  "anahtar": "yüksek mertebe y'''' dördüncü üçüncü mertebe karakteristik polinom katlı kök r^4 üzeri kuvvet dördüncü türev dereceli kompleks katlı kök (r²+1)²",
+  "ozet": "n. mertebe denklemde karakteristik polinomun derecesi n'dir: y'''' terimi r⁴'e, y''' terimi r³'e karşılık gelir. k katlı r kökü e^{rx}, xe^{rx}, …, x^{k−1}e^{rx} çözümlerini verir; kompleks kökler 2. mertebedeki gibi sin/cos verir. Kompleks kökler de katlı olabilir: (r²+1)² = 0 için ±i iki katlıdır → cos x, sin x, x cos x, x sin x.",
+  "formul": "a_n rⁿ + … + a_1 r + a_0 = 0"
+ },
+ {
+  "id": "parametre_degisimi_n",
+  "baslik": "Parametrelerin değişimi (Lagrange) · 3. ve daha yüksek mertebe",
+  "anahtar": "lagrange parametrelerin değişimi u3 üçüncü mertebe wronskian cramer yüksek mertebe w1 w2 w3",
+  "ozet": "y_p = u1y1 + … + unyn. Denklem standart formda (y⁽ⁿ⁾ katsayısı 1) ve sağ taraf g(x) iken uk' = W_k·g / W olur. W_k, Wronskian matrisinde k. sütun (0, …, 0, 1) ile değiştirilerek alınan determinanttır. 2. mertebede bu, u1' = −y2g/W ve u2' = y1g/W formüllerine indirgenir. 3. mertebede u3' = (y1y2' − y1'y2)·g / W.",
+  "formul": "uk' = W_k(x)·g(x) / W(x)"
+ },
+ {
+  "id": "kokten_denklem",
+  "baslik": "Çözümleri verilen sabit katsayılı denklemi bulma",
+  "anahtar": "çözümleri verilen denklemi bul ters problem kökten denklem elde etme",
+  "ozet": "Her çözümün hangi kökten geldiğini bul: e^{ax} → a; xᵏe^{ax} → a kökü en az k+1 katlı; sin bx, cos bx → ±bi. Kökleri çarpan olarak yazıp karakteristik polinomu, oradan denklemi kur. Örneğin x için 0 iki katlı, sin x için ±i gerekir: r²(r² + 1) = 0, yani y'''' + y'' = 0 (en düşük mertebe 4).",
+  "formul": "(r − r1)(r − r2)… = 0"
+ },
+ {
+  "id": "yok_edici",
+  "baslik": "Yok edici (annihilator) operatör yöntemi",
+  "anahtar": "yutan yok edici annihilator operatör D-1 D-a",
+  "ozet": "D = d/dx. Sağ taraftaki fonksiyonu sıfıra götüren operatör bulunur: (D − a) e^{ax}'i, (D − a)^{k+1} x^k e^{ax}'i, (D² + b²) sin bx ve cos bx'i yok eder. İki tarafa bu operatör uygulanınca homojen denklem elde edilir; ek kökler özel çözümün biçimini verir. Belirsiz katsayılar yönteminin gerekçesidir.",
+  "formul": "(D − a) e^{ax} = 0"
+ },
+ {
+  "id": "sistemler",
+  "baslik": "Lineer diferansiyel denklem sistemleri",
+  "anahtar": "denklem sistemi matris X'=AX x' y' operatör yok etme eliminasyon homojen olmayan sistem",
+  "ozet": "Lineer sistem X' = AX + F(t) biçiminde yazılır; bunun için her denklemde tek bir türev yalnız bırakılmalıdır. Türevler birlikte geçiyorsa (x' + y' gibi) önce denklemler toplanıp çıkarılır. Yok etme (operatör) yönteminde D = d/dt alınır, sistem D'li cebirsel sistem gibi çözülerek bir değişken yok edilir ve tek değişkenli daha yüksek mertebe denklem elde edilir. Homojen olmayan sistemde yöntem aynıdır, ek olarak özel çözüm bulunur (cos t için A cos t + B sin t vektörleri gibi).",
+  "formul": "X' = AX + F(t)"
+ },
+ {
+  "id": "lineer_olmayan_sistem",
+  "baslik": "Lineer olmayan sistemler",
+  "anahtar": "lineer olmayan nonlinear kare terim x² A matrisi yazılabilir mi jakobiyen lineerleştirme",
+  "ozet": "A matrisi yalnız lineer sistemler içindir; x₂² gibi bir terim varsa sistem X' = AX + F biçiminde yazılamaz. Bir denge noktası civarında Jakobiyen matrisiyle lineerleştirilerek yaklaşık bir A elde edilir.",
+  "formul": "J = [∂f_i/∂x_j]"
+ },
+ {
+  "id": "frobenius",
+  "baslik": "Seri çözüm ve Frobenius yöntemi",
+  "anahtar": "frobenius seri çözüm r1-r2 tam sayı indis denklemi ln ikinci çözüm tanımsız katsayı",
+  "ozet": "y = Σ aₙ x^{n+r} konur, indis denkleminden r1 ≥ r2 bulunur. r1 − r2 tam sayı değilse iki kök iki bağımsız seri verir. Tam sayıysa (N) küçük kökte n = N'de katsayı denklemi 0·a_N = c olur: c = 0 ise a_N keyfi kalır ve ikinci seri yine çıkar; c ≠ 0 ise o kökle seri yoktur ve ikinci çözüm y2 = C·y1 ln x + x^{r2}Σbₙxⁿ biçimindedir. İki çözümün lineer bağımsız olması gerekir (Wronskian ≠ 0).",
+  "formul": "y = Σ aₙ x^{n+r}"
+ },
+ {
+  "id": "genel_cozum",
+  "baslik": "Genel çözüm ve keyfi sabitler",
+  "anahtar": "c1 c2 sabit genel çözüm keyfi sabit lineer bağımsız wronskian",
+  "ozet": "n. mertebe lineer homojen denklemin genel çözümü n tane lineer bağımsız çözümün kombinasyonudur: y = C1y1 + … + Cnyn. C'ler keyfi sabitlerdir, tüm çözüm ailesini temsil eder; başlangıç koşullarıyla tek tek belirlenir. Bağımsızlık Wronskian ≠ 0 ile kontrol edilir.",
+  "formul": "y = C1y1 + C2y2"
+ }
+]

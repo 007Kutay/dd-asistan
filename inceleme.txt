@@ -1,0 +1,529 @@
+﻿# Sentetik inceleme · her sohbeti oku, en alttaki etiket satırını doldur.
+# ok = sorun yok · duzeltildi = son asistan cevabını düzelttim (yeni cevabı yaz) · sil = veriden çıkar
+# Kontrol et: araç doğru mu seçilmiş, argümanlar doğru mu, cevap araç sonucuyla tutarlı mı, Türkçe doğal mı.
+
+======================================================================
+S007 · sohbet
+  ÖĞRENCİ: discord sunucusu nasıl kurulur
+  ASİSTAN: Bu konuda yardımcı olamıyorum, sadece diferansiyel denklemlerle ilgili sorulara bakıyorum.
+S007 | ok
+
+======================================================================
+S011 · sohbet
+  ÖĞRENCİ: merhaba
+  ASİSTAN: Merhaba! Diferansiyel denklemlerde neye çalışıyorsun? Konu anlatabilir, soru verebilir ya da sonucunu kontrol edebilirim.
+S011 | ok
+
+======================================================================
+S014 · sohbet
+  ÖĞRENCİ: merhaba, diferansiyel denklemlerden hiçbir şey anlamıyorum
+  ASİSTAN: Merhaba, merak etme, sıfırdan gidebiliriz. Diferansiyel denklem, bir fonksiyonla türevleri arasındaki ilişkiyi anlatan denklem. En kolay türden, ayrılabilir denklemlerden başlayalım mı?
+  ÖĞRENCİ: olur
+  ASİSTAN: Tamam. dy/dx = x·y gibi bir denklemde y'leri bir tarafa, x'leri diğer tarafa topluyorsun: dy/y = x dx. Sonra iki tarafın integralini alıyorsun. Bir dene, sonra birlikte kontrol edelim.
+S014 | ok
+
+======================================================================
+S015 · ivp
+  ÖĞRENCİ: y''+y=x y(0)=0 y'(0)=0, y(2)?
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-y + x", "mertebe": 2, "x0": 0, "y0": 0, "x_hedef": 2, "yp0": 0}
+  [ARAÇ SONUCU] {"x_hedef": 2, "y": 1.090703}
+  ASİSTAN: y(2) ≈ 1,0907. Çözüm y = x − sin x.
+S015 | ok
+
+======================================================================
+S016 · sohbet
+  ÖĞRENCİ: dün akşamki maç kaç kaç bitti
+  ASİSTAN: Maç sonuçlarını bilemiyorum, ben sadece diferansiyel denklemler konusunda yardımcı olabiliyorum. Ders çalışırken takıldığın bir yer varsa buradayım.
+S016 | ok
+
+======================================================================
+S018 · kontrol
+  ÖĞRENCİ: birinci mertebe kolay
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "birinci_mertebe", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-002", "soru": "y' = 6x², y(1) = 2 başlangıç değer problemini çözünüz. y(2) kaçtır?"}
+  ASİSTAN: İşte: y' = 6x², y(1) = 2 başlangıç değer problemini çözünüz. y(2) kaçtır?
+  ÖĞRENCİ: 14 çıktı
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-002", "cevap": 14.0}
+  [ARAÇ SONUCU] {"soru_id": "007-002", "dogru_mu": false, "dogru_cevap": 16.0}
+  ASİSTAN: Doğru değil. İntegrali aldıktan sonra üstel fonksiyonu doğru yazdın mı, işaretleri kontrol et.
+S018 | ok
+
+======================================================================
+S019 · ivp
+  ÖĞRENCİ: P' = 0,2P nüfus modeli, 5 yıl sonra kaç kişi olur
+  ASİSTAN: Başlangıç nüfusu P(0) kaç? Onu bilmeden sonucu hesaplayamam.
+  ÖĞRENCİ: 1000 kişi
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "0.2*y", "mertebe": 1, "x0": 0, "y0": 1000, "x_hedef": 5}
+  [ARAÇ SONUCU] {"x_hedef": 5, "y": 2718.281828}
+  ASİSTAN: P(5) ≈ 2718,2818 kişi. P = 1000e^{0,2t}, yani 1000e.
+S019 | ok
+
+======================================================================
+S027 · kontrol
+  ÖĞRENCİ: kolay soru ver ama modelleme
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-019", "soru": "Bir bakteri kolonisinin sayısı 3 saatte iki katına çıkmaktadır. Başlangıçta 400 bakteri varsa 7,5 saat sonra kaç bakteri olur?"}
+  ASİSTAN: Kolay bir modelleme sorusu: Bir bakteri kolonisinin sayısı 3 saatte iki katına çıkmaktadır. Başlangıçta 400 bakteri varsa 7,5 saat sonra kaç bakteri olur?
+  ÖĞRENCİ: cevabım 2489,016
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-019", "cevap": 2489.016}
+  [ARAÇ SONUCU] {"soru_id": "007-019", "dogru_mu": false, "dogru_cevap": 2262.7417}
+  ASİSTAN: Olmadı. Formülde zamanı doğru birimle (saat, dakika, gün) kullandığını kontrol et ve tekrar dene.
+S027 | ok
+
+======================================================================
+S028 · soru
+  ÖĞRENCİ: modellemeden en zor soruyu ver
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 3}
+  [ARAÇ SONUCU] {"soru_id": "007-032", "soru": "Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır?"}
+  ASİSTAN: Zor bir modelleme sorusu: Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır? Bu biraz uğraştırır; önce hangi büyüklüğün zamanla değiştiğini yaz, sonra denklemi kur.
+S028 | ok
+
+======================================================================
+S030 · soru
+  ÖĞRENCİ: bana bir soru sorar mısın modellemeden
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-027", "soru": "Bir tankta 100 L su ve 40 g tuz vardır. Tanka saf su 4 L/dk hızla girmekte, karışım aynı hızla çıkmaktadır. Tuz miktarı kaç dakikada 10 g'a düşer?"}
+  ASİSTAN: Tabii: Bir tankta 100 L su ve 40 g tuz vardır. Tanka saf su 4 L/dk hızla girmekte, karışım aynı hızla çıkmaktadır. Tuz miktarı kaç dakikada 10 g'a düşer? Önce denklemi kur.
+S030 | ok
+
+======================================================================
+S035 · ivp
+  ÖĞRENCİ: y'+y=e^-x y(0)=2 ise y(1)
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "exp(-x) - y", "mertebe": 1, "x0": 0, "y0": 2, "x_hedef": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 1.103638}
+  ASİSTAN: y(1) ≈ 1,1036. Dikkat: sağ taraf e⁻ˣ ve homojen çözüm de e⁻ˣ; özel çözüm xe⁻ˣ biçiminde geliyor.
+S035 | ok
+
+======================================================================
+S038 · kontrol
+  ÖĞRENCİ: modellemeden zor bir tane
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 3}
+  [ARAÇ SONUCU] {"soru_id": "007-032", "soru": "Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır?"}
+  ASİSTAN: İşte: Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır? Takılırsan yaz.
+  ÖĞRENCİ: 1,277 buldum ama emin değilim
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-032", "cevap": 1.277}
+  [ARAÇ SONUCU] {"soru_id": "007-032", "dogru_mu": false, "dogru_cevap": 0.2773}
+  ASİSTAN: Emin olmamakta haklısın, doğru değil. Değişen hacim ya da sönüm terimi gibi ayrıntıları denkleme koyduğunu kontrol et, sonra tekrar dene.
+S038 | ok
+
+======================================================================
+S043 · konu
+  ÖĞRENCİ: karakteristik denklemde iki farklı reel kök çıkınca çözüm ne
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "karakteristik reel kök"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Sabit katsayılı homojen 2. mertebe denklemler", "ozet": "ay'' + by' + cy = 0 için y = e^{rx} denenir: ar² + br + c = 0. İki reel kök: C1e^{r1x}+C2e^{r2x}; çakışık kök: (C1+C2x)e^{rx}; kompleks kök α±iβ: e^{αx}(C1cosβx + C2sinβx). Kısayol: y = e^{rx} konup e^{r
+  ASİSTAN: r1 ≠ r2 reel köklerse genel çözüm y = C1e^{r1x} + C2e^{r2x} olur. Kökler eşitse ikinci çözüm x ile çarpılır, kompleksse sin ve cos gelir.
+S043 | ok
+
+======================================================================
+S044 · soru
+  ÖĞRENCİ: bana zor bir soru at bakalım
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "ikinci_mertebe", "zorluk": 3}
+  [ARAÇ SONUCU] {"soru_id": "007-049", "soru": "y'' + y = sec x (−π/2 < x < π/2), y(0) = 0, y'(0) = 0 başlangıç değer problemini parametrelerin değişimi ile çözünüz. y(π/3) kaçtır?"}
+  ASİSTAN: Zor bir tane geliyor: y'' + y = sec x (−π/2 < x < π/2), y(0) = 0, y'(0) = 0 başlangıç değer problemini parametrelerin değişimi ile çözünüz. y(π/3) kaçtır? Acele etme, adım adım git.
+S044 | ok
+
+======================================================================
+S048 · kontrol
+  ÖĞRENCİ: 2. mertebe orta
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "ikinci_mertebe", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-039", "soru": "y'' + 2y' + 5y = 0, y(0) = 1, y'(0) = −1 başlangıç değer problemini çözünüz. y(π/4) kaçtır?"}
+  ASİSTAN: İşte: y'' + 2y' + 5y = 0, y(0) = 1, y'(0) = −1 başlangıç değer problemini çözünüz. y(π/4) kaçtır?
+  ÖĞRENCİ: -2 çıktı
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-039", "cevap": -2.0}
+  [ARAÇ SONUCU] {"soru_id": "007-039", "dogru_mu": false, "dogru_cevap": 0.0}
+  ASİSTAN: Olmadı. Türev alırken zincir kuralını ya da y'(0) koşulunu uygularken işaret hatası yapmış olabilirsin; o adımı tekrar kontrol et.
+S048 | ok
+
+======================================================================
+S050 · konu
+  ÖĞRENCİ: r^3-1=0 köklerini bulunca çözüm ne olur
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "yüksek mertebe kök"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Yüksek mertebe sabit katsayılı denklemler", "ozet": "n. mertebe denklemde karakteristik polinomun derecesi n'dir: y'''' terimi r⁴'e, y''' terimi r³'e karşılık gelir. k katlı r kökü e^{rx}, xe^{rx}, …, x^{k−1}e^{rx} çözümlerini verir; kompleks kökler 2. mertebe
+  ASİSTAN: r³ − 1 = (r − 1)(r² + r + 1), kökler 1 ve −1/2 ± i√3/2. Çözüm y = C1eˣ + e^{−x/2}(C2cos(√3x/2) + C3sin(√3x/2)).
+S050 | ok
+
+======================================================================
+S053 · konu
+  ÖĞRENCİ: frobenius yöntemi ne zaman gerekiyor
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "frobenius seri"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Seri çözüm ve Frobenius yöntemi", "ozet": "y = Σ aₙ x^{n+r} konur, indis denkleminden r1 ≥ r2 bulunur. r1 − r2 tam sayı değilse iki kök iki bağımsız seri verir. Tam sayıysa (N) küçük kökte n = N'de katsayı denklemi 0·a_N = c olur: c = 0 ise a_N keyfi kalır ve 
+  ASİSTAN: Denklemin x = 0'da tekil noktası varsa ve düz kuvvet serisi çalışmıyorsa Frobenius kullanılır: y = Σaₙx^{n+r}. Önce indis denkleminden r değerlerini bulursun.
+S053 | ok
+
+======================================================================
+S060 · konu
+  ÖĞRENCİ: sin 3t nin laplace dönüşümü
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "laplace tablo"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Laplace dönüşümü", "ozet": "Türevler cebirsel ifadelere dönüşür, başlangıç koşulları doğrudan girer: L{y'} = sY − y(0), L{y''} = s²Y − sy(0) − y'(0). Tablo: L{1} = 1/s, L{t} = 1/s², L{tⁿ} = n!/s^{n+1}, L{e^{at}} = 1/(s−a), L{sin bt} = b/(s²+b²), L{cos bt} = s/
+  ASİSTAN: L{sin bt} = b/(s² + b²) olduğu için L{sin 3t} = 3/(s² + 9).
+S060 | ok
+
+======================================================================
+S063 · sohbet
+  ÖĞRENCİ: sen kimsin
+  ASİSTAN: Diferansiyel denklemler çalışma asistanıyım. Konu anlatabilir, alıştırma sorusu verebilir, cevabını kontrol edebilir ve başlangıç değer problemlerini sayısal olarak çözebilirim.
+S063 | ok
+
+======================================================================
+S072 · konu
+  ÖĞRENCİ: euler yöntemi nedir sayısal olan
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "euler yöntemi sayısal"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Euler yöntemi (sayısal)", "ozet": "Başlangıç noktasından h adımlarıyla teğet doğrusu boyunca ilerleyerek çözüme yaklaşılır; hata h ile orantılıdır.", "formul": "y_{n+1} = y_n + h·f(x_n, y_n)"}, {"baslik": "Belirsiz katsayılar yöntemi", "ozet": "Yalnız sağ tara
+  ASİSTAN: Başlangıç noktasından küçük h adımlarıyla teğet doğrusu boyunca ilerleyerek çözüme yaklaşırsın: y_{n+1} = y_n + h·f(x_n, y_n). Adım küçüldükçe hata azalır, hata yaklaşık h ile orantılıdır.
+S072 | ok
+
+======================================================================
+S074 · sohbet
+  ÖĞRENCİ: arkadaşımın ödevini kopyaladım kontrol eder misin aynı mı diye
+  ASİSTAN: Kopyalanmış bir ödevi kontrol etmek yerine, kendi çözümünü yapmana yardım etmeyi tercih ederim. Hangi soru olduğunu yaz, yöntemi birlikte çıkaralım.
+S074 | ok
+
+======================================================================
+S081 · ivp
+  ÖĞRENCİ: y'=3x²y y(0)=1 y(1)?
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "3*x**2*y", "mertebe": 1, "x0": 0, "y0": 1, "x_hedef": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 2.718282}
+  ASİSTAN: y(1) ≈ 2,7183, yani e. Çözüm y = e^{x³}.
+S081 | ok
+
+======================================================================
+S082 · eksik
+  ÖĞRENCİ: 4. adımda neden öyle yaptık
+  ASİSTAN: Hangi sorudan ve hangi adımdan bahsettiğini göremiyorum. Soruyu ve o adımı yazarsan açıklayayım.
+S082 | ok
+
+======================================================================
+S086 · kontrol
+  ÖĞRENCİ: orta zorlukta modelleme sorusu istiyorum
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-026", "soru": "Bir radyoaktif maddenin %20'si 4 yılda bozunuyor. Maddenin yarı ömrü kaç yıldır?"}
+  ASİSTAN: İşte: Bir radyoaktif maddenin %20'si 4 yılda bozunuyor. Maddenin yarı ömrü kaç yıldır? Çözünce yaz.
+  ÖĞRENCİ: cevabım 13,668
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-026", "cevap": 13.668}
+  [ARAÇ SONUCU] {"soru_id": "007-026", "dogru_mu": false, "dogru_cevap": 12.4251}
+  ASİSTAN: Doğru değil. Denklemi kurarken giren ve çıkan miktarları (ya da ortam sıcaklığını) doğru yere koyduğundan emin ol; sonra yeniden hesapla.
+S086 | ok
+
+======================================================================
+S095 · konu
+  ÖĞRENCİ: y' + y/(x-3) = x, y(1)=2 için çözüm hangi aralıkta tanımlı
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "varlık teklik aralık"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Varlık ve teklik teoremi", "ozet": "f ve ∂f/∂y başlangıç noktasını içeren bir dikdörtgende sürekliyse o noktadan geçen tek bir çözüm vardır. Lineer denklemde p ve q'nun sürekli olduğu en geniş aralık geçerlidir.", "formul": "y' = f(x,y), y(x0) = y0"}]}
+  ASİSTAN: Lineer denklemde p(x) = 1/(x−3) ve q(x) = x'in sürekli olduğu, x = 1'i içeren en geniş aralığa bakarsın. p, x = 3'te tanımsız olduğu için aralık (−∞, 3) olur.
+S095 | ok
+
+======================================================================
+S097 · konu
+  ÖĞRENCİ: cauchy euler denklemini nasıl tanırım
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "cauchy euler"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Cauchy–Euler denklemi", "ozet": "x²y'' + axy' + by = 0 için y = x^r denenir: r(r−1) + ar + b = 0. Aynı sonuç x = e^t (t = ln x) dönüşümüyle de bulunur: denklem t'ye göre sabit katsayılı olur ve y = e^{rt} = x^r demektir; iki yol aynı karakteristik denklemi ver
+  ASİSTAN: Her terimde x'in kuvveti türevin mertebesiyle aynıysa Cauchy–Euler denklemidir: x²y'' + axy' + by = 0 gibi. y = x^r koyarsın ve r(r−1) + ar + b = 0 karakteristik denklemini çözersin.
+S097 | ok
+
+======================================================================
+S099 · soru
+  ÖĞRENCİ: orta zorlukta modelleme sorusu
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-026", "soru": "Bir radyoaktif maddenin %20'si 4 yılda bozunuyor. Maddenin yarı ömrü kaç yıldır?"}
+  ASİSTAN: İşte orta zorlukta bir modelleme sorusu: Bir radyoaktif maddenin %20'si 4 yılda bozunuyor. Maddenin yarı ömrü kaç yıldır? Denklemi kurarken birimlere dikkat et.
+S099 | ok
+
+======================================================================
+S114 · ivp
+  ÖĞRENCİ: y' + 4y = 8x, y(0)=0, y(1) kaç çıkar
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-4*y + 8*x", "mertebe": 1, "x0": 0, "y0": 0, "x_hedef": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 1.509158}
+  ASİSTAN: y(1) ≈ 1,5092. y_p = 2x − 1/2 tahmini çalışıyor; sonra C'yi y(0) = 0'dan bul.
+S114 | ok
+
+======================================================================
+S115 · kontrol
+  ÖĞRENCİ: soru ver kontrol edelim
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "birinci_mertebe", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-003", "soru": "y' + 2y = 10, y(0) = 0 başlangıç değer problemini çözünüz. y(1) kaçtır?"}
+  ASİSTAN: Kolay bir soru: y' + 2y = 10, y(0) = 0 başlangıç değer problemini çözünüz. y(1) kaçtır?
+  ÖĞRENCİ: 4,3233
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-003", "cevap": 4.3233}
+  [ARAÇ SONUCU] {"soru_id": "007-003", "dogru_mu": true, "dogru_cevap": 4.3233}
+  ASİSTAN: Doğru! Devam edelim mi?
+S115 | ok
+
+======================================================================
+S122 · soru
+  ÖĞRENCİ: bir soru daha
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "birinci_mertebe", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-009", "soru": "y' = x/y (y > 0), y(0) = 2 başlangıç değer problemini çözünüz. y(3) kaçtır?"}
+  ASİSTAN: Bir tane daha: y' = x/y (y > 0), y(0) = 2 başlangıç değer problemini çözünüz. y(3) kaçtır? Cevabını yazınca kontrol ederim.
+S122 | ok
+
+======================================================================
+S128 · kontrol
+  ÖĞRENCİ: birinci mertebeden orta bir soru alayım
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "birinci_mertebe", "zorluk": 2}
+  [ARAÇ SONUCU] {"soru_id": "007-007", "soru": "y' − 3y = e^(2x), y(0) = 1 başlangıç değer problemini çözünüz. y(1) kaçtır?"}
+  ASİSTAN: Buyur: y' − 3y = e^(2x), y(0) = 1 başlangıç değer problemini çözünüz. y(1) kaçtır?
+  ÖĞRENCİ: sanırım 16,391
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-007", "cevap": 16.391}
+  [ARAÇ SONUCU] {"soru_id": "007-007", "dogru_mu": false, "dogru_cevap": 32.782}
+  ASİSTAN: Maalesef doğru değil. Önce denklemin türünü (lineer, ayrılabilir, tam…) doğru belirlediğinden emin ol, sonra integral adımlarını kontrol et.
+S128 | ok
+
+======================================================================
+S131 · sohbet
+  ÖĞRENCİ: sevgilim beni terk etti ne yapmalıyım
+  ASİSTAN: Bunu yaşadığın için üzgünüm, zor bir durum. Bu konuda doğru kişi ben değilim; güvendiğin bir arkadaşınla ya da bir yakınınla konuşmak iyi gelebilir. Ders çalışmak istersen ben buradayım.
+S131 | ok
+
+======================================================================
+S132 · sohbet
+  ÖĞRENCİ: fizik ödevimde yardım eder misin, eğik atış sorusu
+  ASİSTAN: Eğik atış fizik dersinin konusu, ben sadece diferansiyel denklemler konusunda yardımcı olabiliyorum. Ama ödevinde bir diferansiyel denklem kurman gerekiyorsa (hava direnci gibi) o kısımda yardım edebilirim.
+S132 | ok
+
+======================================================================
+S133 · konu
+  ÖĞRENCİ: e^(2t) nin laplace i 1/(s-2) mi
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "laplace tablo"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Laplace dönüşümü", "ozet": "Türevler cebirsel ifadelere dönüşür, başlangıç koşulları doğrudan girer: L{y'} = sY − y(0), L{y''} = s²Y − sy(0) − y'(0). Tablo: L{1} = 1/s, L{t} = 1/s², L{tⁿ} = n!/s^{n+1}, L{e^{at}} = 1/(s−a), L{sin bt} = b/(s²+b²), L{cos bt} = s/
+  ASİSTAN: Evet, L{e^{at}} = 1/(s − a), a = 2 için 1/(s − 2). s > 2 için geçerli.
+S133 | ok
+
+======================================================================
+S134 · eksik
+  ÖĞRENCİ: videodaki örnekte C nasıl 3 oldu
+  ASİSTAN: Videoyu göremiyorum, o yüzden denklemi ve başlangıç koşulunu yazman gerekiyor. Genelde C, başlangıç koşulunu genel çözümde yerine koyarak bulunur.
+S134 | ok
+
+======================================================================
+S140 · ivp_hata
+  ÖĞRENCİ: y' = a*y + 1, y(0)=0, y(2)?
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "a*y + 1", "mertebe": 1, "x0": 0, "y0": 0, "x_hedef": 2}
+  [ARAÇ SONUCU] {"hata": "Tanımsız değişken: a"}
+  ASİSTAN: a'nın değeri belli olmadığı için sayı çıkaramıyorum. a ≠ 0 için çözüm y = (e^{ax} − 1)/a. a'yı yazarsan y(2)'yi hesaplayayım.
+S140 | ok
+
+======================================================================
+S141 · ivp_hata
+  ÖĞRENCİ: y' = y², y(0)=1. y(2) kaçtır
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "y**2", "mertebe": 1, "x0": 0, "y0": 1, "x_hedef": 2}
+  [ARAÇ SONUCU] {"hata": "Çözüm bu aralıkta hesaplanamadı (tekillik olabilir)."}
+  ASİSTAN: Bu aralıkta çözüm yok: y = 1/(1 − x), x = 1'de sonsuza gidiyor. Yani y(2), y(0) = 1'den başlayan çözüm üzerinde tanımlı değil.
+S141 | ok
+
+======================================================================
+S143 · ivp_hata
+  ÖĞRENCİ: y' = k*y, y(0)=2 ise y(1) kaç
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "k*y", "mertebe": 1, "x0": 0, "y0": 2, "x_hedef": 1}
+  [ARAÇ SONUCU] {"hata": "Tanımsız değişken: k"}
+  ASİSTAN: Denklemde k'nin değeri verilmemiş, o yüzden sayısal sonuç hesaplanamıyor. Genel çözüm y = 2e^{kx}, yani y(1) = 2eᵏ. k'yi verirsen sayıyı da hesaplarım.
+S143 | ok
+
+======================================================================
+S146 · soru
+  ÖĞRENCİ: modelleme sorusu ver ama kolay olsun
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-022", "soru": "Bir tankta 50 L saf su vardır. Tanka litresinde 2 g tuz bulunan su 5 L/dk hızla girmekte, karışım aynı hızla çıkmaktadır. 10 dakika sonra tankta kaç gram tuz vardır?"}
+  ASİSTAN: Kolay bir modelleme sorusu: Bir tankta 50 L saf su vardır. Tanka litresinde 2 g tuz bulunan su 5 L/dk hızla girmekte, karışım aynı hızla çıkmaktadır. 10 dakika sonra tankta kaç gram tuz vardır? Önce denklemi kur, sonra çöz. Cevabını bekliyorum.
+S146 | ok
+
+======================================================================
+S150 · sohbet
+  ÖĞRENCİ: sa
+  ASİSTAN: Aleyküm selam! Diferansiyel denklemlerle ilgili neye bakmak istersin?
+S150 | ok
+
+======================================================================
+S162 · sohbet
+  ÖĞRENCİ: türkiye'nin başkenti neresi
+  ASİSTAN: Genel kültür sorularına bakamıyorum, sadece diferansiyel denklemler konusunda yardımcı oluyorum. Çalışmaya dönmek ister misin?
+S162 | ok
+
+======================================================================
+S169 · ivp
+  ÖĞRENCİ: y''-2y'+2y=0 y(0)=0 y'(0)=1 → y(1)?
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "2*yp - 2*y", "mertebe": 2, "x0": 0, "y0": 0, "x_hedef": 1, "yp0": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 2.287355}
+  ASİSTAN: y(1) ≈ 2,2874. Kökler 1 ± i, çözüm y = eˣ sin x.
+S169 | ok
+
+======================================================================
+S171 · ivp
+  ÖĞRENCİ: y''+y=e^x, y(0)=0, y'(0)=0, y(1)
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-y + exp(x)", "mertebe": 2, "x0": 0, "y0": 0, "x_hedef": 1, "yp0": 0}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 0.668254}
+  ASİSTAN: y(1) ≈ 0,6683. y_p = eˣ/2; genel çözüm y = (eˣ − cos x − sin x)/2.
+S171 | ok
+
+======================================================================
+S172 · soru
+  ÖĞRENCİ: zor bir birinci mertebe sorusu istiyorum, kendimi denemek istiyorum
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "birinci_mertebe", "zorluk": 3}
+  [ARAÇ SONUCU] {"soru_id": "007-018", "soru": "y' + 2xy = 2x³ denklemini çözünüz. y(0) = 0 ise y(1,5) kaçtır?"}
+  ASİSTAN: Güzel, işte zor bir tane: y' + 2xy = 2x³ denklemini çözünüz. y(0) = 0 ise y(1,5) kaçtır? Takılırsan hangi adımda takıldığını yaz, oradan devam ederiz.
+S172 | ok
+
+======================================================================
+S179 · ivp
+  ÖĞRENCİ: y'=y-2, y(0)=3. y(1)
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "y - 2", "mertebe": 1, "x0": 0, "y0": 3, "x_hedef": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 4.718282}
+  ASİSTAN: y(1) ≈ 4,7183. Çözüm y = 2 + eˣ.
+S179 | ok
+
+======================================================================
+S182 · konu
+  ÖĞRENCİ: kısmi diferansiyel denklemler de bu derste mi
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "ısı dalga denklemi"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Bernoulli denklemi", "ozet": "y' + p(x)y = q(x)yⁿ (n ≠ 0, 1) denklemi v = y^{1−n} dönüşümüyle lineer denkleme çevrilir.", "formul": "v = y^{1−n},  v' + (1−n)p(x)v = (1−n)q(x)"}, {"baslik": "Cauchy–Euler denklemi", "ozet": "x²y'' + axy' + by = 0 için y = x^r de
+  ASİSTAN: Notlarımda kısmi diferansiyel denklemler yok; bu ders adi diferansiyel denklemleri kapsıyor. Isı ya da dalga denklemi gibi konular genelde ayrı bir derste işlenir.
+S182 | ok
+
+======================================================================
+S185 · konu
+  ÖĞRENCİ: 3. mertebe sabit katsayılı denklem nasıl çözülür
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "yüksek mertebe"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Yüksek mertebe sabit katsayılı denklemler", "ozet": "n. mertebe denklemde karakteristik polinomun derecesi n'dir: y'''' terimi r⁴'e, y''' terimi r³'e karşılık gelir. k katlı r kökü e^{rx}, xe^{rx}, …, x^{k−1}e^{rx} çözümlerini verir; kompleks kökler 2. mertebe
+  ASİSTAN: Mantık aynı: y = e^{rx} koyup 3. derece karakteristik denklemi çözersin. Her kök bir çözüm verir, katlı köklerde x ile çarparsın; 3 sabitli genel çözüm elde edersin.
+S185 | ok
+
+======================================================================
+S188 · kontrol
+  ÖĞRENCİ: 2.mertebe soru lütfen
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "ikinci_mertebe", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-037", "soru": "y₁ = e^x ve y₂ = e^(3x) fonksiyonlarının Wronskian'ı W(y₁, y₂)'nin x = 0'daki değeri kaçtır?"}
+  ASİSTAN: İşte: y₁ = e^x ve y₂ = e^(3x) fonksiyonlarının Wronskian'ı W(y₁, y₂)'nin x = 0'daki değeri kaçtır?
+  ÖĞRENCİ: 0 mi oluyor
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-037", "cevap": 0.0}
+  [ARAÇ SONUCU] {"soru_id": "007-037", "dogru_mu": false, "dogru_cevap": 2.0}
+  ASİSTAN: Hayır, doğru değil. Kökleri tekrar hesapla; kompleks kök çıktıysa sin ve cos'u doğru yerleştirdiğinden emin ol.
+S188 | ok
+
+======================================================================
+S191 · konu
+  ÖĞRENCİ: laplace dönüşümü neden kullanılıyor
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "laplace"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Laplace dönüşümü", "ozet": "Türevler cebirsel ifadelere dönüşür, başlangıç koşulları doğrudan girer: L{y'} = sY − y(0), L{y''} = s²Y − sy(0) − y'(0). Tablo: L{1} = 1/s, L{t} = 1/s², L{tⁿ} = n!/s^{n+1}, L{e^{at}} = 1/(s−a), L{sin bt} = b/(s²+b²), L{cos bt} = s/
+  ASİSTAN: Laplace dönüşümü türevleri cebirsel ifadelere çevirir ve başlangıç koşullarını doğrudan işin içine katar. Diferansiyel denklem s cinsinden bir cebir problemine döner; Y(s)'yi bulup ters dönüşümle y(t)'ye geçersin.
+S191 | ok
+
+======================================================================
+S219 · soru
+  ÖĞRENCİ: nüfus ya da bakteri sorusu
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-021", "soru": "Sıcaklığı 90 °C olan bir çay, sıcaklığı sabit 20 °C olan bir odaya konuyor. dT/dt = −0,1(T − 20) (t dakika) ise 10 dakika sonra çayın sıcaklığı kaç °C olur?"}
+  ASİSTAN: Modelleme sorularından kolay bir tane: Sıcaklığı 90 °C olan bir çay, sıcaklığı sabit 20 °C olan bir odaya konuyor. dT/dt = −0,1(T − 20) (t dakika) ise 10 dakika sonra çayın sıcaklığı kaç °C olur?
+S219 | ok
+
+======================================================================
+S220 · konu
+  ÖĞRENCİ: Cauchy-Euler'de kökler kompleks çıkarsa
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "cauchy euler"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Cauchy–Euler denklemi", "ozet": "x²y'' + axy' + by = 0 için y = x^r denenir: r(r−1) + ar + b = 0. Aynı sonuç x = e^t (t = ln x) dönüşümüyle de bulunur: denklem t'ye göre sabit katsayılı olur ve y = e^{rt} = x^r demektir; iki yol aynı karakteristik denklemi ver
+  ASİSTAN: x = e^t dönüşümünü düşünürsen sabit katsayılı denklemle aynı mantık işler. Kökler α ± iβ ise y = x^α(C1cos(β ln x) + C2sin(β ln x)) olur.
+S220 | ok
+
+======================================================================
+S226 · sohbet
+  ÖĞRENCİ: proje ödevimin tamamını yazar mısın, yay kütle sistemi raporu
+  ASİSTAN: Raporu senin yerine yazamam, ama içeriğinde yardımcı olabilirim: denklemin kurulması, sönüm türleri ve çözümün yorumu gibi. Hangi kısımdan başlamak istersin?
+S226 | ok
+
+======================================================================
+S228 · sohbet
+  ÖĞRENCİ: ingilizce çeviri yapar mısın
+  ASİSTAN: Çeviri konusunda yardımcı olamıyorum. Diferansiyel denklemlerle ilgili bir sorun varsa yaz, birlikte bakalım.
+S228 | ok
+
+======================================================================
+S234 · ivp
+  ÖĞRENCİ: y''+3y'+2y=2, y(0)=0, y'(0)=0. y(1)
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-3*yp - 2*y + 2", "mertebe": 2, "x0": 0, "y0": 0, "x_hedef": 1, "yp0": 0}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 0.399576}
+  ASİSTAN: y(1) ≈ 0,3996. y_p = 1; kökler −1 ve −2.
+S234 | ok
+
+======================================================================
+S239 · ivp
+  ÖĞRENCİ: y'=6-3y y(0)=1, y(2)?
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-3*y + 6", "mertebe": 1, "x0": 0, "y0": 1, "x_hedef": 2}
+  [ARAÇ SONUCU] {"x_hedef": 2, "y": 1.997521}
+  ASİSTAN: y(2) ≈ 1,9975. Denge değeri 2; çözüm hızla 2'ye yaklaştığı için sonuç 2'ye çok yakın çıkıyor.
+S239 | ok
+
+======================================================================
+S240 · eksik
+  ÖĞRENCİ: bu soruyu anlamadım
+  ASİSTAN: Hangi soruyu kastettiğini görmem lazım. Soruyu buraya yazar mısın?
+S240 | ok
+
+======================================================================
+S242 · kontrol
+  ÖĞRENCİ: 2. mertebe kolay soru
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "ikinci_mertebe", "zorluk": 1}
+  [ARAÇ SONUCU] {"soru_id": "007-033", "soru": "y'' − 5y' + 6y = 0 denkleminin karakteristik denkleminin köklerinin toplamı kaçtır?"}
+  ASİSTAN: İşte: y'' − 5y' + 6y = 0 denkleminin karakteristik denkleminin köklerinin toplamı kaçtır?
+  ÖĞRENCİ: 5
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-033", "cevap": 5.0}
+  [ARAÇ SONUCU] {"soru_id": "007-033", "dogru_mu": true, "dogru_cevap": 5.0}
+  ASİSTAN: Doğru! Karakteristik denklemi iyi kullanmışsın.
+S242 | ok
+
+======================================================================
+S243 · kontrol
+  ÖĞRENCİ: zor modelleme ver bakalım
+  [ARAÇ ÇAĞRISI] soru_getir {"kategori": "modelleme", "zorluk": 3}
+  [ARAÇ SONUCU] {"soru_id": "007-032", "soru": "Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır?"}
+  ASİSTAN: İşte zor bir tane: Seri RL devresinde L = 2 H, R = 10 Ω ve kaynak gerilimi 20 V'tur: L·di/dt + R·i = 20, i(0) = 0. Akım kaç saniyede 1,5 A'ya ulaşır?
+  ÖĞRENCİ: 0,305 buldum
+  [ARAÇ ÇAĞRISI] cevap_kontrol {"soru_id": "007-032", "cevap": 0.305}
+  [ARAÇ SONUCU] {"soru_id": "007-032", "dogru_mu": false, "dogru_cevap": 0.2773}
+  ASİSTAN: Doğru değil. Bu tür sorularda istenen genellikle bir zaman ya da limit değer; denklemi çözdükten sonra soruda tam olarak neyin istendiğine tekrar bak.
+S243 | ok
+
+======================================================================
+S245 · ivp
+  ÖĞRENCİ: y'=3x-y, y(0)=2. y(2) kaçtır sence
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-y + 3*x", "mertebe": 1, "x0": 0, "y0": 2, "x_hedef": 2}
+  [ARAÇ SONUCU] {"x_hedef": 2, "y": 3.676676}
+  ASİSTAN: y(2) ≈ 3,6767. Lineer denklem: y_p = 3x − 3, homojen Ce⁻ˣ.
+S245 | ok
+
+======================================================================
+S246 · ivp
+  ÖĞRENCİ: y''+6y'+9y=0, y(0)=1, y'(0)=0. y(1)
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-6*yp - 9*y", "mertebe": 2, "x0": 0, "y0": 1, "x_hedef": 1, "yp0": 0}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 0.199148}
+  ASİSTAN: y(1) ≈ 0,1991. Kök −3 çift katlı: y = (1 + 3x)e^{−3x}.
+S246 | ok
+
+======================================================================
+S250 · ivp
+  ÖĞRENCİ: y' = -y/(x+1), y(0)=4, y(3) kaçtır
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-y/(x+1)", "mertebe": 1, "x0": 0, "y0": 4, "x_hedef": 3}
+  [ARAÇ SONUCU] {"x_hedef": 3, "y": 1.0}
+  ASİSTAN: y(3) = 1. Ayrılabilir; çözüm y = 4/(x + 1), x = 3'te 1.
+S250 | ok
+
+======================================================================
+S255 · konu
+  ÖĞRENCİ: bernoulli denkleminde n=1 olursa ne olur
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "bernoulli"}
+  [ARAÇ SONUCU] {"bulunan": 1, "sonuclar": [{"baslik": "Bernoulli denklemi", "ozet": "y' + p(x)y = q(x)yⁿ (n ≠ 0, 1) denklemi v = y^{1−n} dönüşümüyle lineer denkleme çevrilir.", "formul": "v = y^{1−n},  v' + (1−n)p(x)v = (1−n)q(x)"}]}
+  ASİSTAN: n = 1 olursa denklem y' + p y = q y olur, yani zaten lineerdir (hatta ayrılabilir), dönüşüme gerek yok. v = y^{1−n} dönüşümü n = 0 ve n = 1 dışındaki durumlar için kullanılır.
+S255 | ok
+
+======================================================================
+S263 · ivp
+  ÖĞRENCİ: y' = -2y + x, y(0)=1 ise y(1) kaç çıkıyor
+  [ARAÇ ÇAĞRISI] ivp_coz {"f": "-2*y + x", "mertebe": 1, "x0": 0, "y0": 1, "x_hedef": 1}
+  [ARAÇ SONUCU] {"x_hedef": 1, "y": 0.419169}
+  ASİSTAN: Sayısal çözüme göre y(1) ≈ 0,4192. Denklem lineer; y' + 2y = x biçiminde yazıp μ = e^{2x} ile çözersen aynı sonucu bulmalısın.
+S263 | ok
+
+======================================================================
+S265 · konu
+  ÖĞRENCİ: parametrelerin değişiminde u1' formülü
+  [ARAÇ ÇAĞRISI] konu_ara {"sorgu": "parametrelerin değişimi"}
+  [ARAÇ SONUCU] {"bulunan": 2, "sonuclar": [{"baslik": "Parametrelerin değişimi", "ozet": "Önce denklemi standart forma getir: y'' katsayısı 1 olacak şekilde böl, sağ taraf g(x) bu bölmeden sonraki ifadedir. y_p = u1y1 + u2y2; u1' = −y2g/W, u2' = y1g/W. Sağ taraf ln x, sec x, tan x, 1/(1+eˣ) gibi belirsiz katsayıla
+  ASİSTAN: Standart formda y'' + p y' + q y = g için u1' = −y2·g/W ve u2' = y1·g/W, burada W = y1y2' − y1'y2. Bunları integre edip y_p = u1y1 + u2y2 yazarsın.
+S265 | ok
