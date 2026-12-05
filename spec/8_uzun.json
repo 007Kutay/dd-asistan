@@ -1,0 +1,202 @@
+[
+ {
+  "tip": "ivp",
+  "u": "y' + 2y = 4 ve y(0) = 0. Çözümü adım adım göster, sonra y(1)'i bul.",
+  "f": "-2*y + 4",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 1,
+  "a": "Her adımı göstererek çözelim.\n1) Denklem lineer: p(x) = 2, q(x) = 4. İntegral çarpanı μ = e^(2x).\n2) İki tarafı μ ile çarpınca (μy)' = 4·e^(2x). İntegral alınca μy = 2·e^(2x) + C.\n3) Genel çözüm: y = 2 + C·e^(−2x).\n4) y(0) = 0 koyunca C = -2.\n5) Özel çözüm: y = 2 + (-2)·e^(−2x).\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 3y = 6, y(0) = 1 için adım adım çözer misin? y(0,5) kaç?",
+  "f": "-3*y + 6",
+  "m": 1,
+  "x0": 0,
+  "y0": 1,
+  "xh": 0.5,
+  "a": "Adımları tek tek yazıyorum.\n1) Denklem lineer: p(x) = 3, q(x) = 6. İntegral çarpanı μ = e^(3x).\n2) İki tarafı μ ile çarpınca (μy)' = 6·e^(3x). İntegral alınca μy = 2·e^(3x) + C.\n3) Genel çözüm: y = 2 + C·e^(−3x).\n4) y(0) = 1 koyunca C = -1.\n5) Özel çözüm: y = 2 + (-1)·e^(−3x).\nAraçla kontrol: y(0,5) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 0,5y = 1, y(0) = 0 için adım adım çözer misin? y(2) kaç?",
+  "f": "-0.5*y + 1",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 2,
+  "a": "Adım adım çözelim.\n1) Denklem lineer: p(x) = 0,5, q(x) = 1. İntegral çarpanı μ = e^(0,5x).\n2) İki tarafı μ ile çarpınca (μy)' = 1·e^(0,5x). İntegral alınca μy = 2·e^(0,5x) + C.\n3) Genel çözüm: y = 2 + C·e^(−0,5x).\n4) y(0) = 0 koyunca C = -2.\n5) Özel çözüm: y = 2 + (-2)·e^(−0,5x).\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 1y = 5, y(0) = 2 için adım adım çözer misin? y(1) kaç?",
+  "f": "-1*y + 5",
+  "m": 1,
+  "x0": 0,
+  "y0": 2,
+  "xh": 1,
+  "a": "Adım adım çözelim.\n1) Denklem lineer: p(x) = 1, q(x) = 5. İntegral çarpanı μ = e^(1x).\n2) İki tarafı μ ile çarpınca (μy)' = 5·e^(1x). İntegral alınca μy = 5·e^(1x) + C.\n3) Genel çözüm: y = 5 + C·e^(−1x).\n4) y(0) = 2 koyunca C = -3.\n5) Özel çözüm: y = 5 + (-3)·e^(−1x).\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 4y = 8 ve y(0) = 0. Çözümü adım adım göster, sonra y(0,25)'i bul.",
+  "f": "-4*y + 8",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 0.25,
+  "a": "Adımları tek tek yazıyorum.\n1) Denklem lineer: p(x) = 4, q(x) = 8. İntegral çarpanı μ = e^(4x).\n2) İki tarafı μ ile çarpınca (μy)' = 8·e^(4x). İntegral alınca μy = 2·e^(4x) + C.\n3) Genel çözüm: y = 2 + C·e^(−4x).\n4) y(0) = 0 koyunca C = -2.\n5) Özel çözüm: y = 2 + (-2)·e^(−4x).\nAraçla kontrol: y(0,25) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 2y = -2, y(0) = 3 için adım adım çözer misin? y(1) kaç?",
+  "f": "-2*y + -2",
+  "m": 1,
+  "x0": 0,
+  "y0": 3,
+  "xh": 1,
+  "a": "Adımları tek tek yazıyorum.\n1) Denklem lineer: p(x) = 2, q(x) = -2. İntegral çarpanı μ = e^(2x).\n2) İki tarafı μ ile çarpınca (μy)' = -2·e^(2x). İntegral alınca μy = -1·e^(2x) + C.\n3) Genel çözüm: y = -1 + C·e^(−2x).\n4) y(0) = 3 koyunca C = 4.\n5) Özel çözüm: y = -1 + (4)·e^(−2x).\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 1y = -3, y(0) = 0 için adım adım çözer misin? y(2) kaç?",
+  "f": "-1*y + -3",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 2,
+  "a": "Birlikte adım adım gidelim.\n1) Denklem lineer: p(x) = 1, q(x) = -3. İntegral çarpanı μ = e^(1x).\n2) İki tarafı μ ile çarpınca (μy)' = -3·e^(1x). İntegral alınca μy = -3·e^(1x) + C.\n3) Genel çözüm: y = -3 + C·e^(−1x).\n4) y(0) = 0 koyunca C = 3.\n5) Özel çözüm: y = -3 + (3)·e^(−1x).\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 0,2y = 2, y(0) = 5 için adım adım çözer misin? y(5) kaç?",
+  "f": "-0.2*y + 2",
+  "m": 1,
+  "x0": 0,
+  "y0": 5,
+  "xh": 5,
+  "a": "Birlikte adım adım gidelim.\n1) Denklem lineer: p(x) = 0,2, q(x) = 2. İntegral çarpanı μ = e^(0,2x).\n2) İki tarafı μ ile çarpınca (μy)' = 2·e^(0,2x). İntegral alınca μy = 10·e^(0,2x) + C.\n3) Genel çözüm: y = 10 + C·e^(−0,2x).\n4) y(0) = 5 koyunca C = -5.\n5) Özel çözüm: y = 10 + (-5)·e^(−0,2x).\nAraçla kontrol: y(5) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = 2y ve y(0) = 1. Ayırma yöntemiyle adım adım çöz, y(1) nedir?",
+  "f": "2*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 1,
+  "xh": 1,
+  "a": "Her adımı göstererek çözelim.\n1) Denklem ayrılabilir: dy/y = 2 dx.\n2) İntegral alınca ln|y| = 2x + C1.\n3) y = C·e^(2x).\n4) y(0) = 1 olduğundan C = 1.\n5) Özel çözüm: y = 1·e^(2x).\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = -1y, y(0) = 4 ise y(2) kaç? Çözümü adım adım yaz.",
+  "f": "-1*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 4,
+  "xh": 2,
+  "a": "Adımları tek tek yazıyorum.\n1) Denklem ayrılabilir: dy/y = -1 dx.\n2) İntegral alınca ln|y| = -1x + C1.\n3) y = C·e^(-1x).\n4) y(0) = 4 olduğundan C = 4.\n5) Özel çözüm: y = 4·e^(-1x).\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = 0,5y, y(0) = 3 ise y(2) kaç? Çözümü adım adım yaz.",
+  "f": "0.5*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 3,
+  "xh": 2,
+  "a": "Adım adım çözelim.\n1) Denklem ayrılabilir: dy/y = 0,5 dx.\n2) İntegral alınca ln|y| = 0,5x + C1.\n3) y = C·e^(0,5x).\n4) y(0) = 3 olduğundan C = 3.\n5) Özel çözüm: y = 3·e^(0,5x).\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = -3y, y(0) = 2 ise y(0,5) kaç? Çözümü adım adım yaz.",
+  "f": "-3*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 2,
+  "xh": 0.5,
+  "a": "Adımları tek tek yazıyorum.\n1) Denklem ayrılabilir: dy/y = -3 dx.\n2) İntegral alınca ln|y| = -3x + C1.\n3) y = C·e^(-3x).\n4) y(0) = 2 olduğundan C = 2.\n5) Özel çözüm: y = 2·e^(-3x).\nAraçla kontrol: y(0,5) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = 1,5y, y(0) = 1 ise y(1) kaç? Çözümü adım adım yaz.",
+  "f": "1.5*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 1,
+  "xh": 1,
+  "a": "Birlikte adım adım gidelim.\n1) Denklem ayrılabilir: dy/y = 1,5 dx.\n2) İntegral alınca ln|y| = 1,5x + C1.\n3) y = C·e^(1,5x).\n4) y(0) = 1 olduğundan C = 1.\n5) Özel çözüm: y = 1·e^(1,5x).\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' = -0,4y, y(0) = 10 ise y(5) kaç? Çözümü adım adım yaz.",
+  "f": "-0.4*y",
+  "m": 1,
+  "x0": 0,
+  "y0": 10,
+  "xh": 5,
+  "a": "Adım adım çözelim.\n1) Denklem ayrılabilir: dy/y = -0,4 dx.\n2) İntegral alınca ln|y| = -0,4x + C1.\n3) y = C·e^(-0,4x).\n4) y(0) = 10 olduğundan C = 10.\n5) Özel çözüm: y = 10·e^(-0,4x).\nAraçla kontrol: y(5) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 1y = 2x, y(0) = 0. Belirsiz katsayılarla adım adım çöz, y(1) kaç?",
+  "f": "-1*y + 2*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 1,
+  "a": "Birlikte adım adım gidelim.\n1) Homojen kısım: y' + 1y = 0 → y_h = C·e^(−1x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 1(Ax + B) = 2x.\n3) Katsayılar: 1A = 2 → A = 2; A + 1B = 0 → B = -2.\n4) Genel çözüm: y = 2x + (-2) + C·e^(−1x).\n5) y(0) = 0 için C = 2.\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 2y = 4x, y(0) = 1. Belirsiz katsayılarla adım adım çöz, y(1) kaç?",
+  "f": "-2*y + 4*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 1,
+  "xh": 1,
+  "a": "Birlikte adım adım gidelim.\n1) Homojen kısım: y' + 2y = 0 → y_h = C·e^(−2x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 2(Ax + B) = 4x.\n3) Katsayılar: 2A = 4 → A = 2; A + 2B = 0 → B = -1.\n4) Genel çözüm: y = 2x + (-1) + C·e^(−2x).\n5) y(0) = 1 için C = 2.\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 1y = -1x denklemini y(0) = 2 ile uzun yoldan çözer misin? x = 2'de değer?",
+  "f": "-1*y + -1*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 2,
+  "xh": 2,
+  "a": "Her adımı göstererek çözelim.\n1) Homojen kısım: y' + 1y = 0 → y_h = C·e^(−1x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 1(Ax + B) = -1x.\n3) Katsayılar: 1A = -1 → A = -1; A + 1B = 0 → B = 1.\n4) Genel çözüm: y = -1x + (1) + C·e^(−1x).\n5) y(0) = 2 için C = 1.\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 0,5y = 1x, y(0) = 0. Belirsiz katsayılarla adım adım çöz, y(2) kaç?",
+  "f": "-0.5*y + 1*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 2,
+  "a": "Birlikte adım adım gidelim.\n1) Homojen kısım: y' + 0,5y = 0 → y_h = C·e^(−0,5x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 0,5(Ax + B) = 1x.\n3) Katsayılar: 0,5A = 1 → A = 2; A + 0,5B = 0 → B = -4.\n4) Genel çözüm: y = 2x + (-4) + C·e^(−0,5x).\n5) y(0) = 0 için C = 4.\nAraçla kontrol: y(2) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 3y = 3x, y(0) = 0. Belirsiz katsayılarla adım adım çöz, y(1) kaç?",
+  "f": "-3*y + 3*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 0,
+  "xh": 1,
+  "a": "Birlikte adım adım gidelim.\n1) Homojen kısım: y' + 3y = 0 → y_h = C·e^(−3x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 3(Ax + B) = 3x.\n3) Katsayılar: 3A = 3 → A = 1; A + 3B = 0 → B = -0,3333.\n4) Genel çözüm: y = 1x + (-0,3333) + C·e^(−3x).\n5) y(0) = 0 için C = 0,3333.\nAraçla kontrol: y(1) ≈ {y}."
+ },
+ {
+  "tip": "ivp",
+  "u": "y' + 1y = 3x denklemini y(0) = 1 ile uzun yoldan çözer misin? x = 1,5'de değer?",
+  "f": "-1*y + 3*x",
+  "m": 1,
+  "x0": 0,
+  "y0": 1,
+  "xh": 1.5,
+  "a": "Her adımı göstererek çözelim.\n1) Homojen kısım: y' + 1y = 0 → y_h = C·e^(−1x).\n2) Sağ taraf 1. derece polinom, tahmin y_p = Ax + B. Yerine koyunca A + 1(Ax + B) = 3x.\n3) Katsayılar: 1A = 3 → A = 3; A + 1B = 0 → B = -3.\n4) Genel çözüm: y = 3x + (-3) + C·e^(−1x).\n5) y(0) = 1 için C = 4.\nAraçla kontrol: y(1,5) ≈ {y}."
+ }
+]
