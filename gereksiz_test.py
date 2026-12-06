@@ -45,13 +45,14 @@ def ilk_adim(model, mesaj):
     return None
 
 
-satirlar = ["| Model | Gereksiz araç (15 araçsız mesaj) | Doğru araç (15 araçlı mesaj) |", "|---|---|---|"]
-for model in sys.argv[1:]:
-    gereksiz = sum(ilk_adim(model, m) is not None for m in ARACSIZ)
-    dogru = sum(ilk_adim(model, m) == beklenen for m, beklenen in ARACLI)
-    satirlar.append(f"| {model} | {gereksiz}/15 | {dogru}/15 |")
-    print(satirlar[-1], flush=True)
-(ROOT / "rapor").mkdir(exist_ok=True)
-(ROOT / "rapor" / "gereksiz_test.md").write_text("# Over-calling test (Ollama, 30 new messages)\n\n" + "\n".join(satirlar) + "\n",
-                                               encoding="utf-8")
-print("\n".join(satirlar))
+if __name__ == "__main__":
+    satirlar = ["| Model | Gereksiz araç (15 araçsız mesaj) | Doğru araç (15 araçlı mesaj) |", "|---|---|---|"]
+    for model in sys.argv[1:]:
+        gereksiz = sum(ilk_adim(model, m) is not None for m in ARACSIZ)
+        dogru = sum(ilk_adim(model, m) == beklenen for m, beklenen in ARACLI)
+        satirlar.append(f"| {model} | {gereksiz}/15 | {dogru}/15 |")
+        print(satirlar[-1], flush=True)
+    (ROOT / "rapor").mkdir(exist_ok=True)
+    (ROOT / "rapor" / "gereksiz_test.md").write_text("# Over-calling test (Ollama, 30 new messages)\n\n" + "\n".join(satirlar) + "\n",
+                                                   encoding="utf-8")
+    print("\n".join(satirlar))

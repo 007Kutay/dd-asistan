@@ -23,6 +23,7 @@ the evaluation scripts and results, and a local web demo.
 | Right tool, held-out set | 5/27 | 27/27 | 27/27 |
 | Right arguments, held-out set | 5/27 | 18/27 | 15/27 |
 | Tool called on a no-tool message (15 new messages) | – | 15/15 | 13/15 |
+| Tool called on a no-tool message (30 hand-written chats) | – | 30/30 | 30/30 |
 | Week 4 math benchmark, 30 questions | 73.3% | 30.0% | 23.3% |
 | Average answer length on the benchmark | 2943 tokens | 806 tokens | 1567 tokens |
 
@@ -67,6 +68,7 @@ Format: one chat per line, OpenAI-style `messages` plus `tools`, with metadata f
 | Real-question chats | 40 | Student messages taken from public comments under course videos, names removed. Assistant replies drafted with an AI model; math checked with SymPy. |
 | Synthetic, v1 | 265 | Written with Claude Opus 5.5 from scenario specs in `spec/1-5`. The 40 real-question chats served as style examples. |
 | Synthetic, v2 addition | 130 | 90 no-tool chats, 20 chats where a follow-up is answered without a tool, 20 worked step-by-step solutions (`spec/6-8`). |
+| Hand-written set | 30 | Student and assistant turns written by hand in `insan_sohbet.txt`, converted with `insan_uret.py` (`data/altin_insan.jsonl`, `kaynak: insan`). All 30 are no-tool chats: greetings, thanks, off-topic and personal messages. Written after training, so used only for evaluation. |
 
 Every tool message holds the real output of the tool. Specs leave placeholders such as `{y}` or
 `{soru}`, and `sentetik_olustur.py` fills them by running the tool.
@@ -85,9 +87,9 @@ the JSON schema (types, enums, required fields), every call answered by a tool m
 broken Turkish characters, benchmark leakage. Result on all files: 0 errors.
 64 synthetic v1 chats (24%) were labelled in review with `inceleme.py`.
 
-Labelling: every assistant turn was written by an AI model, so every chat carries `kaynak: ai`.
-The 40 real-question chats also carry `kullanici_mesaji: insan`. There is no fully hand-written
-golden set.
+Labelling: in the training data every assistant turn was written by an AI model, so those chats
+carry `kaynak: ai`; the 40 real-question chats also carry `kullanici_mesaji: insan`. The 30 chats in
+`data/altin_insan.jsonl` are fully hand-written and carry `kaynak: insan`.
 
 ## 3. Fine-tuning
 
@@ -134,6 +136,13 @@ so they are a lower bound.
 | Qwen3-4B v1 | 15/15 | 15/15 |
 | Qwen3-4B v2 | 13/15 | 15/15 |
 
+The same check on the 30 hand-written chats (`insan_test.py`), none of which needs a tool:
+
+| Model | Tool called |
+|---|---|
+| Qwen3-4B v1 | 30/30 |
+| Qwen3-4B v2 | 30/30 |
+
 ### Week 4 math benchmark
 
 The same 30 questions for every model, run locally with Ollama on a laptop RTX 4060.
@@ -156,8 +165,11 @@ all 27 held-out cases, from 5 and 10 before training.
 3.7 times shorter: it adopted the 2-4 sentence tutoring style of the data and stopped working
 through problems. Fine-tuned Llama ignores the benchmark's answer-format instruction entirely.
 
-**Over-calling follows the data mix.** With 80% tool chats, v1 called a tool for 15 of 15 messages
-that needed none. Cutting the share to 64% in v2 reduced this to 13 of 15.
+**Over-calling follows the data mix, and is hard to undo.** With 80% tool chats, v1 called a tool
+for 15 of 15 messages that needed none. Cutting the share to 64% in v2 reduced this to 13 of 15 on
+those messages, but on 30 hand-written messages both versions still called a tool every time.
+Lowering the tool share to 64% was not enough; the next attempt should go much lower or add a
+negative signal for unneeded calls.
 
 **Longer answers did not bring accuracy back.** v2 added 20 worked solutions and trained for one
 epoch. Answer length roughly doubled, but accuracy stayed low (23.3% against 30.0%, a gap of
@@ -198,10 +210,10 @@ python app.py                            # open http://localhost:8000
 
 ## 7. Limitations
 
-- No fully hand-written golden set. All assistant turns are AI-written.
+- Training data has no hand-written assistant turns. The 30 hand-written chats came after training and are all no-tool chats.
 - No Claude or closed GPT model in the comparison. The project used only free tools and APIs.
 - The Week 4 comparison uses 30 of 153 questions to fit local GPU time. Differences of one or two questions are noise.
-- The held-out set has only 3 no-tool chats; the separate over-calling test has 15.
+- The held-out set has only 3 no-tool chats; the over-calling tests add 15 scripted and 30 hand-written messages.
 - Llama argument scores are strict text matches. Qwen v1 training time was not recorded.
 - `konu_ara` uses keyword matching over 27 topics, not embeddings.
 
@@ -220,7 +232,7 @@ python kontrol.py data/train_v2.jsonl --rapor rapor/kontrol.md
 ```
 
 Fine-tuning: open `colab/dd_asistan_finetune.ipynb` in Colab, set `MODEL` and `SURUM`, run all.
-Evaluation: `tool_puanla.py` for the held-out test, `gereksiz_test.py` for over-calling, and the
+Evaluation: `tool_puanla.py` for the held-out test, `gereksiz_test.py` and `insan_test.py` for over-calling, and the
 Week 4 `run_benchmark.py` and `score.py` for the math benchmark.
 
 ## License
