@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DD Asistan · Diferansiyel Denklemler</title>
+<style>
+:root{
+  --mor:#5b3fd6; --mor-koyu:#3f2a9e; --mor-acik:#efeafe; --mor-cizgi:#ddd3fb;
+  --zemin:#ffffff; --yazi:#1e1b2e; --soluk:#6e6888; --kart:#faf9ff;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;color:var(--yazi);
+  background:var(--zemin);
+  background-image:linear-gradient(var(--mor-acik) 1px,transparent 1px),linear-gradient(90deg,var(--mor-acik) 1px,transparent 1px);
+  background-size:28px 28px}
+header{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--mor-cizgi)}
+.ust{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--mor);color:#fff;display:grid;place-items:center;
+  font:600 22px/1 var(--math)}
+.baslik b{display:block;font-size:16px;letter-spacing:.2px}
+.baslik span{font-size:12.5px;color:var(--soluk)}
+.model{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--soluk)}
+select{padding:7px 10px;border:1px solid var(--mor-cizgi);border-radius:8px;background:#fff;color:var(--yazi);font:inherit}
+select:focus,input:focus{outline:2px solid var(--mor);outline-offset:1px}
+main{max-width:880px;margin:0 auto;padding:24px 20px 150px}
+.karsilama{background:#fff;border:1px solid var(--mor-cizgi);border-radius:14px;padding:22px 22px 18px;margin-bottom:8px}
+.karsilama h2{margin:0 0 4px;font:600 21px/1.3 var(--math);color:var(--mor-koyu)}
+.karsilama p{margin:0 0 16px;color:var(--soluk);font-size:14px}
+.formul{font:italic 17px/1.4 var(--math);color:var(--mor);margin:0 0 16px}
+.ornekler{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ornek{text-align:left;border:1px solid var(--mor-cizgi);background:var(--kart);border-radius:10px;padding:10px 12px;
+  cursor:pointer;font:inherit;color:var(--yazi);transition:border-color .15s,background .15s}
+.ornek:hover{border-color:var(--mor);background:var(--mor-acik)}
+.ornek small{display:block;font-size:11.5px;color:var(--mor);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.satir{display:flex;margin:14px 0}
+.satir.u{justify-content:flex-end}
+.balon{max-width:78%;padding:11px 15px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+.u .balon{background:var(--mor);color:#fff;border-bottom-right-radius:4px}
+.a .balon{background:#fff;border:1px solid var(--mor-cizgi);border-bottom-left-radius:4px;font-family:var(--math);font-size:16px}
+.meta{font:12px/1.4 system-ui,sans-serif;color:var(--soluk);margin-top:6px}
+.arac{max-width:78%;margin:10px 0 4px;border:1px dashed var(--mor);border-radius:10px;background:var(--mor-acik);
+  padding:9px 12px;font:12.5px/1.5 ui-monospace,Consolas,monospace;color:var(--mor-koyu)}
+.arac .ad{font-weight:700}
+.arac .sonuc{color:var(--soluk);margin-top:3px;word-break:break-word}
+.bekle{display:inline-flex;gap:8px;align-items:center;color:var(--soluk);font-size:14px}
+.bekle i{font:600 18px/1 var(--math);color:var(--mor);animation:don 1.2s linear infinite;display:inline-block}
+@keyframes don{to{transform:rotate(360deg)}}
+form{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--mor-cizgi);padding:14px 20px}
+.giris{max-width:880px;margin:0 auto;display:flex;gap:10px}
+input{flex:1;padding:12px 14px;border:1px solid var(--mor-cizgi);border-radius:10px;font:inherit;background:#fff}
+button.gonder{padding:12px 22px;border:0;border-radius:10px;background:var(--mor);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+button.gonder:hover{background:var(--mor-koyu)}
+button.gonder:disabled{opacity:.5;cursor:default}
+.not{max-width:880px;margin:6px auto 0;font-size:11.5px;color:var(--soluk)}
+@media (max-width:640px){.ornekler{grid-template-columns:1fr}.balon,.arac{max-width:92%}.model span{display:none}}
+</style></head><body>
+<header><div class="ust">
+  <div class="logo">∫</div>
+  <div class="baslik"><b>DD Asistan</b><span>Diferansiyel denklemler çalışma asistanı</span></div>
+  <label class="model"><span>Model</span><select id="model">__SECENEK__</select></label>
+</div></header>
+
+<main id="akis">
+  <section class="karsilama" id="karsilama">
+    <h2>Merhaba, bugün hangi denklemi çözüyoruz?</h2>
+    <p class="formul">dy/dx + p(x)·y = q(x) &nbsp;·&nbsp; ay″ + by′ + cy = 0 &nbsp;·&nbsp; ℒ{y′} = sY − y(0)</p>
+    <p>Konu anlatırım, alıştırma sorusu veririm, cevabını kontrol ederim ve başlangıç değer problemlerini sayısal olarak çözerim.</p>
+    <div class="ornekler">
+      <button class="ornek" data-m="Bernoulli denklemi nasıl çözülür?"><small>Konu</small>Bernoulli denklemi nasıl çözülür?</button>
+      <button class="ornek" data-m="orta zorlukta modelleme sorusu ver"><small>Alıştırma</small>Orta zorlukta modelleme sorusu ver</button>
+      <button class="ornek" data-m="y' = -2y + x, y(0)=1 ise y(1) kaç?"><small>Sayısal çözüm</small>y′ = −2y + x, y(0) = 1 ise y(1) kaç?</button>
+      <button class="ornek" data-m="karakteristik denklemde kompleks kök çıkarsa ne olur?"><small>Konu</small>Kompleks kök çıkarsa ne olur?</button>
+    </div>
+  </section>
+</main>
+
+<form id="f">
+  <div class="giris"><input id="girdi" placeholder="Bir soru yaz… (ör. y'' + 4y = 0, y(0)=1, y'(0)=0 ise y(1))" autocomplete="off">
+  <button class="gonder" id="gonder">Gönder</button></div>
+  <div class="not">Model bilgisayarında Ollama ile çalışır. Araç çağrıları ve sonuçları sohbette gösterilir.</div>
+</form>
+
+<script>
+const akis=document.getElementById('akis'),girdi=document.getElementById('girdi'),btn=document.getElementById('gonder');
+let gecmis=[];
+function el(tag,cls,txt){const d=document.createElement(tag);if(cls)d.className=cls;if(txt!==undefined)d.textContent=txt;return d}
+function satir(kim,icerik){const s=el('div','satir '+kim);s.appendChild(icerik);akis.appendChild(s);s.scrollIntoView({behavior:'smooth',block:'end'});return s}
+async function gonder(metin){
+  const k=document.getElementById('karsilama');if(k)k.remove();
+  satir('u',el('div','balon',metin));gecmis.push({role:'user',content:metin});btn.disabled=true;
+  const b=el('div','balon');b.innerHTML='<span class="bekle"><i>∫</i> hesaplanıyor…</span>';const bs=satir('a',b);
+  try{
+    const r=await fetch('/api/sohbet',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:document.getElementById('model').value,gecmis})});
+    const j=await r.json();bs.remove();
+    if(j.hata){satir('a',el('div','balon','Hata: '+j.hata));return}
+    for(const a of j.adimlar){
+      const k=el('div','arac');const ad=el('div');ad.innerHTML='<span class="ad">⚙ '+a.tool+'</span> '+
+        JSON.stringify(a.arguments).replace(/</g,'&lt;');k.appendChild(ad);
+      k.appendChild(el('div','sonuc','→ '+JSON.stringify(a.sonuc).slice(0,240)));akis.appendChild(k)}
+    const c=el('div','balon',j.cevap);c.appendChild(el('div','meta',j.model+' · '+j.sure+' sn'));satir('a',c);
+    gecmis.push({role:'assistant',content:j.cevap});
+  }catch(e){bs.remove();satir('a',el('div','balon','Sunucuya ulaşılamadı: '+e))}
+  finally{btn.disabled=false;girdi.focus()}
+}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const m=girdi.value.trim();if(m){girdi.value='';gonder(m)}};
+document.querySelectorAll('.ornek').forEach(b=>b.onclick=()=>gonder(b.dataset.m));
+</script></body></html>
